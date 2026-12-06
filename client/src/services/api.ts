@@ -1,4 +1,4 @@
-const API_BASE_URL = '/api';
+const API_BASE_URL = ((import.meta as any).env?.VITE_API_BASE_URL as string | undefined) || '/api';
 
 function getAuthHeaders(): HeadersInit {
   const storedUser = localStorage.getItem('vendorgate_active_user');
