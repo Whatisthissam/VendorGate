@@ -1,0 +1,14 @@
+{
+  "name": "vendorgate-selenium-tests",
+  "version": "1.0.0",
+  "description": "Isolated Selenium WebDriver (Node.js) Page Object Model test suite for VendorGate STQA Major Project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test specs/*.test.js",
+    "test:headed": "HEADLESS=false node --test specs/*.test.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  }
+}
