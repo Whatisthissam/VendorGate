@@ -18,12 +18,12 @@ pipeline {
                 
                 // 2. Pull Selenium Test Suite (Java / Maven)
                 dir('selenium-suite') {
-                    git url: 'https://github.com/your-username/VendorGate-Selenium.git', branch: 'main'
+                    git url: 'https://github.com/Whatisthissam/VendorGate-Selenium.git', branch: 'main'
                 }
                 
                 // 3. Pull Cypress E2E Test Suite (JavaScript)
                 dir('cypress-suite') {
-                    git url: 'https://github.com/your-username/CypressVendorGateTesting.git', branch: 'main'
+                    git url: 'https://github.com/Whatisthissam/CypressVendorGateTesting.git', branch: 'main'
                 }
             }
         }
