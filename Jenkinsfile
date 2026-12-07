@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        // Node.js aur Maven path configuration agar required ho
-        PATH = "/usr/local/bin:/opt/maven/bin:$env.PATH"
+        // Yahan apne Mac ka actual bin path daal do jahan mvn aur node/jmeter mil jayein
+        PATH = "/opt/homebrew/bin:/usr/local/bin:/opt/maven/bin:$env.PATH"
     }
 
     stages {
@@ -11,17 +11,14 @@ pipeline {
             steps {
                 echo 'Checking out separate repositories for App, Selenium, and Cypress...'
                 
-                // 1. Pull Main VendorGate App & JMeter Test Plan
                 dir('vendorgate-app') {
                     git url: 'https://github.com/Whatisthissam/VendorGate.git', branch: 'main'
                 }
                 
-                // 2. Pull Selenium Test Suite (Java / Maven)
                 dir('selenium-suite') {
                     git url: 'https://github.com/Whatisthissam/VendorGate-Selenium.git', branch: 'main'
                 }
                 
-                // 3. Pull Cypress E2E Test Suite (JavaScript)
                 dir('cypress-suite') {
                     git url: 'https://github.com/Whatisthissam/CypressVendorGateTesting.git', branch: 'main'
                 }
